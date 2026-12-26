@@ -425,3 +425,78 @@ footer {
     .cv-preview iframe { height: 75vh; min-height: 480px; }
     .cv-actions { gap: 10px; }
 }
+
+/* =========================
+   IMAGE LIGHTBOX
+========================= */
+
+.shots img {
+    cursor: zoom-in;
+}
+
+.image-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px;
+
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: blur(8px);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.image-lightbox.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.image-lightbox img {
+    max-width: 95%;
+    max-height: 90vh;
+
+    object-fit: contain;
+
+    border: 2px solid var(--cyan);
+    border-radius: 12px;
+
+    box-shadow: 0 0 30px rgba(0, 229, 255, 0.35);
+
+    transform: scale(0.9);
+    transition: transform 0.25s ease;
+}
+
+.image-lightbox.active img {
+    transform: scale(1);
+}
+
+.image-lightbox .close-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+
+    color: white;
+    background: none;
+    border: none;
+
+    font-size: 40px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .image-lightbox {
+        padding: 15px;
+    }
+
+    .image-lightbox img {
+        max-width: 100%;
+        max-height: 85vh;
+    }
+}
